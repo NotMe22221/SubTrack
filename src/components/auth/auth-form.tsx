@@ -72,7 +72,11 @@ export function AuthForm({ mode }: AuthFormProps) {
     formState: { errors },
   } = useForm<AuthValues>({
     resolver: zodResolver(authSchema),
-    defaultValues: { name: "", email: "", password: "" },
+    defaultValues: {
+      email: "",
+      ...(mode === "signup" ? { name: "" } : {}),
+      ...(mode !== "reset" ? { password: "" } : {}),
+    },
   });
 
   const onSubmit = async (values: AuthValues) => {
